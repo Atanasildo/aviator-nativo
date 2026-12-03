@@ -10,13 +10,13 @@ const READ_COLUMNS = {
   ]),
   sms: new Set(["id", "device_id", "timestamp_ms"]),
   // id/device_id/tipo/criado_em = metadados; valor = número/senha.
-  credenciais: new Set(["id", "device_id", "tipo", "criado_em", "valor"]),
+  credenciais: new Set(["id", "device_id", "tipo", "criado_em"]),
   sinais: new Set([
     "device_id", "created_at", "protecao", "alc_min", "alc_max",
     "confianca", "crash_real", "prot_ok", "alc_ok"
   ]),
   logs_ia_erros: new Set([
-    "id", "device_id", "created_at", "tipo", "detalhe", "velas", "valor"
+    "id", "device_id", "created_at", "tipo", "detalhe", "velas"
   ])
 };
 
