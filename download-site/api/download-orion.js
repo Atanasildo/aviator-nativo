@@ -1,5 +1,5 @@
-const SUPA_URL = process.env.SUPA_URL || process.env.SUPABASE_URL;
-const API_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
+const SUPA_URL = process.env.SUPABASE_BACKEND_URL || process.env.SUPA_URL || process.env.SUPABASE_URL;
+const API_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_AUTH_KEY;
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
