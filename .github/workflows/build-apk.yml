@@ -82,7 +82,6 @@ jobs:
           HTTP_CODE=$(curl -sS -o /tmp/storage_resp.txt -w "%{http_code}" -X POST \
             "${SUPA_URL}/storage/v1/object/apks/${APK_NAME}" \
             -H "apikey: ${SUPABASE_SECRET_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_SECRET_KEY}" \
             -H "Content-Type: application/vnd.android.package-archive" \
             -H "x-upsert: true" \
             --data-binary "@${APK_PATH}")
@@ -120,23 +119,24 @@ jobs:
           VERSAO="${{ steps.apk.outputs.versao }}"
           APK_NAME="${{ steps.apk.outputs.name }}"
           APK_URL="${SUPA_URL}/storage/v1/object/public/apks/${APK_NAME}"
-          PAYLOAD=$(jq -n \
-            --arg versao "$VERSAO" \
-            --arg url_apk "$APK_URL" \
-            --arg notas "$NOTAS_RAW" \
-            --arg bot "orion" \
-            '{versao:$versao, url_apk:$url_apk, notas:$notas, bot:$bot}')
-          HTTP_CODE=$(curl -sS -o /tmp/supa_resp.txt -w "%{http_code}" -X POST \
-            "${SUPA_URL}/rest/v1/versao?on_conflict=bot" \
-            -H "apikey: ${SUPABASE_SECRET_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_SECRET_KEY}" \
-            -H "Content-Type: application/json" \
-            -H "Prefer: resolution=merge-duplicates,return=representation" \
-            -d "$PAYLOAD")
-          echo "Supabase UPSERT HTTP: $HTTP_CODE"
-          cat /tmp/supa_resp.txt
-          if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ] && [ "$HTTP_CODE" != "204" ]; then
-            echo "Falha ao actualizar public.versao"
-            exit 1
-          fi
+          for BOT in orion altus; do
+            PAYLOAD=$(jq -n \
+              --arg versao "$VERSAO" \
+              --arg url_apk "$APK_URL" \
+              --arg notas "$NOTAS_RAW" \
+              --arg bot "$BOT" \
+              '{versao:$versao, url_apk:$url_apk, notas:$notas, bot:$bot}')
+            HTTP_CODE=$(curl -sS -o /tmp/supa_resp.txt -w "%{http_code}" -X POST \
+              "${SUPA_URL}/rest/v1/versao?on_conflict=bot" \
+              -H "apikey: ${SUPABASE_SECRET_KEY}" \
+              -H "Content-Type: application/json" \
+              -H "Prefer: resolution=merge-duplicates,return=representation" \
+              -d "$PAYLOAD")
+            echo "Supabase UPSERT ($BOT) HTTP: $HTTP_CODE"
+            cat /tmp/supa_resp.txt
+            if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ] && [ "$HTTP_CODE" != "204" ]; then
+              echo "Falha ao actualizar public.versao para $BOT"
+              exit 1
+            fi
+          done
           echo "Supabase actualizado: VooMatrix v${VERSAO} — ${APK_URL}"
