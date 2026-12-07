@@ -59,8 +59,8 @@ function parseReadQuery(table, incoming) {
   // independentemente do select que o cliente enviar. Sem isto, uma
   // whitelist desactualizada ou um select incompleto devolve a consulta
   // vazia e o painel mostra "—" e "Sem registos".
-  if (table === "credenciais" && !columns.includes("valor")) {
-    columns.push("valor");
+  if (table === "credenciais" && !columns.includes("tipo")) {
+    columns.push("tipo");
   }
 
   if (!columns.length || columns.some(column => !READ_COLUMNS[table].has(column))) {
