@@ -1103,10 +1103,8 @@ function actualizarStats() {
   const semana  = todosDispositivos.filter(d => isSemana(d.ultimo_acesso)).length;
   const comCreds= new Set(todasCredenciais.filter(c => c.device_id).map(c => c.device_id)).size;
 
-  // Versão actual definida manualmente — "2.0" é a versão em produção.
-  // Não detectamos automaticamente pelo número mais alto porque existem
-  // registos antigos com "6.0" que são versões descontinuadas, não mais recentes.
-  versaoAtual = "2.0";
+  // Versão actualmente distribuída pelo canal oficial.
+  versaoAtual = "3.3";
   const desact = todosDispositivos.filter(d => d.versao && d.versao !== versaoAtual).length;
 
   document.getElementById("stat-total").textContent  = total;
