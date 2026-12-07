@@ -29,9 +29,11 @@ A implementação actual usa `sessionStorage` como mitigação intermédia. Java
 
 ## Onde as chaves são usadas neste repositório
 
-- `MainActivity.kt`, `docs/index.html` e `download-site/index.html` usam a chave pública legacy `anon`. Não são a chave privilegiada `service_role`; clientes Android e browser devem usar uma chave publicável.
-- `.github/workflows/build-apk.yml` usa `SUPA_SERVICE_KEY` como segredo do GitHub Actions para enviar o APK ao Storage. Mantê-la como segredo de CI é correcto. Se o valor dessa variável for o mesmo que foi exposto em `docs/api/data.js`, substitui-o pela nova chave secreta antes de revogar a antiga.
-- O workflow também usa `SUPA_KEY` para uma operação REST normal. Essa variável deve conter uma chave publicável/anon, nunca a chave secreta.
+- `MainActivity.kt` usa `BuildConfig.SUPABASE_PUBLISHABLE_KEY`, injectada no build a partir do segredo `SUPABASE_PUBLISHABLE_KEY` do GitHub Actions. A chave é enviada apenas no cabeçalho `apikey`.
+- `download-site/api/version.js` e `download-site/api/download-orion.js` usam `SUPABASE_PUBLISHABLE_KEY` no backend do site de distribuição, também apenas no cabeçalho `apikey`; já não têm fallback para a chave legacy `anon`.
+- `docs/index.html` comunica com o backend same-origin `/api/supabase`; não recebe nem armazena chaves Supabase no browser.
+- `.github/workflows/build-apk.yml` usa `SUPABASE_SECRET_KEY` exclusivamente em GitHub Actions para enviar o APK ao Storage e actualizar os registos de versão. A chave é enviada apenas no cabeçalho `apikey`, nunca no APK ou browser.
+- O backend do painel usa `SUPABASE_SECRET_KEY` apenas para a escrita autorizada em `device_config`; não aceita mais `SUPABASE_SERVICE_ROLE_KEY` como fallback.
 
 ## Migração das chaves
 
