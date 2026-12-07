@@ -54,11 +54,13 @@ O painel foi migrado para endpoints same-origin em `/api/auth/*` e `/api/supabas
 
 No projecto Vercel que serve o directório `docs`, configurar para Production e Preview:
 
-- `SUPABASE_URL`: URL do projecto Supabase (já existe no ambiente actual).
-- `SUPABASE_PUBLISHABLE_KEY`: chave `sb_publishable_...` do projecto.
+- `SUPABASE_BACKEND_URL`: URL do projecto Supabase (o código também aceita `SUPABASE_URL` ou `SUPA_URL` como alternativas).
+- `SUPABASE_AUTH_KEY` ou `SUPABASE_PUBLISHABLE_KEY`: chave `sb_publishable_...` do projecto.
+- `SUPABASE_JWT_SECRET`: segredo de assinatura do JWT com a role de leitura `painel_leitor`.
+- `SUPABASE_SECRET_KEY`: chave `sb_secret_...`, exclusiva do backend para escritas autorizadas em `device_config`.
 - `ADMIN_EMAILS`: email(s) das contas de administrador do Supabase Auth, separados por vírgulas.
 
-A implementação não precisa de `service_role` nem de `sb_secret_...` para as consultas do painel. Não reutilizar `PANEL_PASSWORD` como substituto da autenticação Supabase. Se não houver uma conta permitida por `ADMIN_EMAILS` nem uma claim administrativa em `app_metadata`, o login é recusado.
+As leituras do painel usam um JWT de curta autorização assinado pelo backend com `SUPABASE_JWT_SECRET` e a chave publicável. As escritas permitidas em `device_config` usam exclusivamente `SUPABASE_SECRET_KEY`, depois da validação da sessão administrativa. O backend já não aceita `SUPABASE_SERVICE_ROLE_KEY` como fallback. Nunca expor `SUPABASE_SECRET_KEY` no browser ou APK. Não reutilizar `PANEL_PASSWORD` como substituto da autenticação Supabase. Se não houver uma conta permitida por `ADMIN_EMAILS` nem uma claim administrativa em `app_metadata`, o login é recusado.
 
 ### Condição para activar em produção
 
