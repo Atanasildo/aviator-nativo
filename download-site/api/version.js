@@ -1,5 +1,5 @@
 const SUPA_URL = process.env.SUPA_URL || process.env.SUPABASE_URL;
-const API_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
+const API_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 
 function sendJson(res, status, payload) {
   res.statusCode = status;
@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
     const base = SUPA_URL.replace(/\/$/, "");
     const response = await fetch(
       `${base}/rest/v1/versao?bot=eq.orion&select=versao,url_apk&limit=1`,
-      { headers: { apikey: API_KEY, Authorization: `Bearer ${API_KEY}` }, cache: "no-store" }
+      { headers: { apikey: API_KEY,  }, cache: "no-store" }
     );
     if (!response.ok) throw new Error(`Supabase HTTP ${response.status}`);
     const rows = await response.json();
