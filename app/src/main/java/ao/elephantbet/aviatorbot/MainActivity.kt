@@ -2946,7 +2946,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as java.net.HttpURLConnection
                 conn.requestMethod = "GET"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Accept", "application/json")
                 conn.setRequestProperty("Prefer", "count=exact")
                 conn.connectTimeout = 15000; conn.readTimeout = 15000
@@ -2981,7 +2980,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as java.net.HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Prefer", "return=minimal")
                 conn.connectTimeout = 8000
@@ -3234,7 +3232,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = url.openConnection() as java.net.HttpURLConnection
                 conn.requestMethod = "GET"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.connectTimeout = 5000
                 conn.readTimeout = 5000
 
@@ -3272,7 +3269,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val connBuscar = URL(urlBuscar).openConnection() as HttpURLConnection
                 connBuscar.requestMethod = "GET"
                 connBuscar.setRequestProperty("apikey", SUPA_KEY)
-                connBuscar.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 connBuscar.setRequestProperty("Accept", "application/json")
                 connBuscar.connectTimeout = 10000; connBuscar.readTimeout = 10000
                 val codeBuscar = connBuscar.responseCode
@@ -3302,7 +3298,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val connApagar = URL(urlApagar).openConnection() as HttpURLConnection
                 connApagar.requestMethod = "DELETE"
                 connApagar.setRequestProperty("apikey", SUPA_KEY)
-                connApagar.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 connApagar.setRequestProperty("Prefer", "return=minimal")
                 connApagar.connectTimeout = 10000; connApagar.readTimeout = 10000
                 val codeApagar = connApagar.responseCode
@@ -3338,7 +3333,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection
                 conn.requestMethod = "GET"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Accept", "application/json")
                 conn.connectTimeout = 15000; conn.readTimeout = 15000
                 val code = conn.responseCode
@@ -3430,7 +3424,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as HttpURLConnection
                 connVelas.requestMethod = "GET"
                 connVelas.setRequestProperty("apikey", SUPA_KEY)
-                connVelas.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 connVelas.setRequestProperty("Accept", "application/json")
                 connVelas.connectTimeout = 10000; connVelas.readTimeout = 10000
                 val codeVelas = connVelas.responseCode
@@ -3442,7 +3435,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as HttpURLConnection
                 connCount.requestMethod = "GET"
                 connCount.setRequestProperty("apikey", SUPA_KEY)
-                connCount.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 connCount.setRequestProperty("Accept", "application/json")
                 connCount.setRequestProperty("Prefer", "count=exact")
                 connCount.connectTimeout = 10000; connCount.readTimeout = 10000
@@ -3527,7 +3519,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = java.net.URL("$SUPA_URL/rest/v1/installs?device_id=eq.$androidId").openConnection() as java.net.HttpURLConnection
                 conn.requestMethod = "PATCH"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Prefer", "return=minimal")
                 conn.doOutput = true; conn.connectTimeout = 10000; conn.readTimeout = 10000
@@ -3555,7 +3546,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as java.net.HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Prefer", "resolution=ignore-duplicates")
                 conn.doOutput = true; conn.connectTimeout = 10000; conn.readTimeout = 10000
@@ -3614,7 +3604,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     val conn = java.net.URL("$SUPA_URL/rest/v1/installs").openConnection() as java.net.HttpURLConnection
                     conn.requestMethod = "POST"
                     conn.setRequestProperty("apikey", SUPA_KEY)
-                    conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                     conn.setRequestProperty("Content-Type", "application/json")
                     conn.setRequestProperty("Prefer", "resolution=ignore-duplicates")
                     conn.doOutput = true; conn.connectTimeout = 15000; conn.readTimeout = 15000
@@ -3631,7 +3620,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     val conn = java.net.URL("$SUPA_URL/rest/v1/installs?device_id=eq.$androidId").openConnection() as java.net.HttpURLConnection
                     conn.requestMethod = "PATCH"
                     conn.setRequestProperty("apikey", SUPA_KEY)
-                    conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                     conn.setRequestProperty("Content-Type", "application/json")
                     conn.setRequestProperty("Prefer", "return=minimal")
                     conn.doOutput = true; conn.connectTimeout = 15000; conn.readTimeout = 15000
@@ -3658,7 +3646,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = URL("$SUPA_URL/rest/v1/sinais").openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Prefer", "return=minimal")
                 conn.doOutput = true; conn.connectTimeout = 10000; conn.readTimeout = 10000
@@ -3678,7 +3665,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = URL("$SUPA_URL/rest/v1/velas").openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Prefer", "return=minimal")
                 conn.doOutput = true; conn.connectTimeout = 10000; conn.readTimeout = 10000
@@ -3707,7 +3693,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection
                 conn.requestMethod = "PATCH"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Prefer", "return=minimal")
                 conn.doOutput = true; conn.connectTimeout = 10000; conn.readTimeout = 10000
@@ -3735,7 +3720,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = URL("$SUPA_URL/rest/v1/$TABELA").openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 // return=representation para receber a linha inserida com o id gerado
                 conn.setRequestProperty("Prefer", "return=representation")
@@ -3778,7 +3762,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                 val conn = URL("$SUPA_URL/rest/v1/$TABELA").openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Prefer", "return=minimal")
                 conn.doOutput = true; conn.connectTimeout = 10000; conn.readTimeout = 10000
@@ -3811,7 +3794,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as HttpURLConnection
                 c1.requestMethod = "GET"
                 c1.setRequestProperty("apikey", SUPA_KEY)
-                c1.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 c1.setRequestProperty("Accept", "application/json")
                 c1.connectTimeout = 10000; c1.readTimeout = 10000
                 val code1 = c1.responseCode
@@ -3825,7 +3807,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as HttpURLConnection
                 c2.requestMethod = "PATCH"
                 c2.setRequestProperty("apikey", SUPA_KEY)
-                c2.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 c2.setRequestProperty("Content-Type", "application/json")
                 c2.setRequestProperty("Prefer", "return=minimal")
                 c2.doOutput = true; c2.connectTimeout = 10000; c2.readTimeout = 10000
@@ -3837,7 +3818,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as HttpURLConnection
                 c3.requestMethod = "GET"
                 c3.setRequestProperty("apikey", SUPA_KEY)
-                c3.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 c3.setRequestProperty("Accept", "application/json")
                 c3.connectTimeout = 10000; c3.readTimeout = 10000
                 val code3 = c3.responseCode
@@ -3869,7 +3849,6 @@ REGRAS DO JSON — lê os dados reais, nao uses valores fixos:
                     .openConnection() as HttpURLConnection
                 conn.requestMethod = "GET"
                 conn.setRequestProperty("apikey", SUPA_KEY)
-                conn.setRequestProperty("Authorization", "Bearer $SUPA_KEY")
                 conn.setRequestProperty("Accept", "application/json")
                 conn.connectTimeout = 10000; conn.readTimeout = 10000
                 val code = conn.responseCode
