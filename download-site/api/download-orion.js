@@ -1,5 +1,5 @@
 const SUPA_URL = process.env.SUPA_URL || process.env.SUPABASE_URL;
-const API_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
+const API_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
@@ -17,7 +17,7 @@ module.exports = async function handler(req, res) {
     const base = SUPA_URL.replace(/\/$/, "");
     const metadataResponse = await fetch(
       `${base}/rest/v1/versao?bot=eq.orion&select=versao,url_apk&limit=1`,
-      { headers: { apikey: API_KEY, Authorization: `Bearer ${API_KEY}` }, cache: "no-store" }
+      { headers: { apikey: API_KEY,  }, cache: "no-store" }
     );
     if (!metadataResponse.ok) throw new Error("Não foi possível consultar a versão publicada");
 
